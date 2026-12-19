@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>text</title>
+</head>
+<body style="background-color: rgb(7, 74, 133);">
+    <fieldset id="f1">خوش امدید سیما محمودی</fieldset>
+<br>
+<p id="p1">سیمای عزیز جهت نمایش پیام باید رمز ورود را وارد کنید</p>
+<input id="inp1" type="number">
+<button id="btn1">چک کردن پسورد</button>
+</body>
+<style>
+#f1{
+text-align: center;
+font-size: 35px;
+}
+#p1{
+font-size: 35px;
+text-align: center;
+position: fixed;
+}
+#inp1{
+width: 300px;
+height: 30px;
+border-radius:20px;
+position: relative;
+top:150px;
+left:30px;
+}
+#btn1{
+width: 200px;
+height: 70px;
+border-radius:20px;
+font-size: 30px;
+background-color: chartreuse;
+position: relative;
+top: 151px;
+left:80px;
+}
+</style>
+<script>
+document.getElementById("btn1").onclick = function() {
+    let password =
+    document.getElementById("inp1").value;
+    if (password === "4561") {
+    window.location.href = "home.html";
+}
+else{
+    alert("رمز  دفه اخرت باشه اشتباه میزنی");
+
+}
+};
+</script>
+</html>
