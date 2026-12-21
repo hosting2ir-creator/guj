@@ -1,12 +1,96 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>text</title>
-</head> 
-    <body>
-        <h1> ورژن برنامه قدیمی است لطفا ان را به جدید ترین نسخه به روز رسانی کنید</h1>
-    </body>
 
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>فرم ثبت نام</title>
+
+<style>
+
+body {
+    font-family: Tahoma;
+    background: #eeeeee;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+.box {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    width: 280px;
+}
+
+input, button {
+    width: 100%;
+    padding: 12px;
+    margin-top: 12px;
+    box-sizing: border-box;
+}
+
+button {
+    background: blue;
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="box">
+
+    <h3>فرم ثبت نام</h3>
+
+    <form id="myForm">
+
+        <input id="name" placeholder="نام" required>
+
+        <input id="family" placeholder="نام خانوادگی" required>
+
+        <button type="submit">ثبت اطلاعات</button>
+
+    </form>
+
+    <p id="result"></p>
+
+</div>
+
+<script>
+
+document.getElementById("myForm")
+.addEventListener("submit", function(e) {
+
+    e.preventDefault();
+
+    let name = document.getElementById("name").value;
+    let family = document.getElementById("family").value;
+
+    let data = new URLSearchParams();
+
+    data.append("name", name);
+    data.append("family", family);
+
+    fetch("https://script.google.com/macros/s/AKfycbwVijFPxG89imIsYTIgNYkXyWkBPdsBWQ9pBzfrGdlEo_IpEcsi5TqEv3tCMSBBFWjf/exec", {
+        method: "POST",
+        mode: "no-cors",
+        body: data
+    });
+
+    document.getElementById("result").innerText =
+        "درخواست ثبت اطلاعات ارسال شد!";
+
+});
+
+</script>
+
+</body>
 </html>
+
