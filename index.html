@@ -1,96 +1,125 @@
 
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
-
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>فرم ثبت نام</title>
 
-<title>فرم ثبت نام</title>
+    <style>
+        body {
+            font-family: Tahoma, sans-serif;
+            background: #f2f2f2;
+            padding: 30px;
+            text-align: center;
+        }
 
-<style>
+        .form-box {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            max-width: 350px;
+            margin: auto;
+        }
 
-body {
-    font-family: Tahoma;
-    background: #eeeeee;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    min-height: 100vh;
-}
+        input {
+            width: 90%;
+            padding: 12px;
+            margin: 10px 0;
+            border: 1px solid #ccc;
+            border-radius: 7px;
+            font-size: 16px;
+        }
 
-.box {
-    background: white;
-    padding: 25px;
-    border-radius: 12px;
-    width: 280px;
-}
+        button {
+            width: 98%;
+            padding: 12px;
+            background: #1677ff;
+            color: white;
+            border: none;
+            border-radius: 7px;
+            font-size: 17px;
+            cursor: pointer;
+        }
 
-input, button {
-    width: 100%;
-    padding: 12px;
-    margin-top: 12px;
-    box-sizing: border-box;
-}
-
-button {
-    background: blue;
-    color: white;
-    border: none;
-    cursor: pointer;
-}
-
-</style>
+        #result {
+            margin-top: 15px;
+        }
+    </style>
 </head>
 
 <body>
 
-<div class="box">
+    <div class="form-box">
 
-    <h3>فرم ثبت نام</h3>
+        <h2>فرم ثبت نام</h2>
 
-    <form id="myForm">
+        <form id="myForm">
 
-        <input id="name" placeholder="نام" required>
+            <input
+                type="text"
+                id="name"
+                placeholder="نام"
+                required
+            >
 
-        <input id="family" placeholder="نام خانوادگی" required>
+            <input
+                type="text"
+                id="family"
+                placeholder="نام خانوادگی"
+                required
+            >
 
-        <button type="submit">ثبت اطلاعات</button>
+            <button type="submit" id="submitBtn">
+                ثبت فرم
+            </button>
 
-    </form>
+        </form>
 
-    <p id="result"></p>
+        <p id="result"></p>
 
-</div>
+    </div>
 
-<script>
+    <script>
 
-document.getElementById("myForm")
-.addEventListener("submit", function(e) {
+        document.getElementById("myForm")
+        .addEventListener("submit", function(e) {
 
-    e.preventDefault();
+            e.preventDefault();
 
-    let name = document.getElementById("name").value;
-    let family = document.getElementById("family").value;
+            let name = document.getElementById("name").value;
+            let family = document.getElementById("family").value;
 
-    let data = new URLSearchParams();
+            let data = new URLSearchParams();
 
-    data.append("name", name);
-    data.append("family", family);
+            data.append("name", name);
+            data.append("family", family);
 
-    fetch("https://script.google.com/macros/s/AKfycbwVijFPxG89imIsYTIgNYkXyWkBPdsBWQ9pBzfrGdlEo_IpEcsi5TqEv3tCMSBBFWjf/exec", {
-        method: "POST",
-        mode: "no-cors",
-        body: data
-    });
+            document.getElementById("submitBtn").disabled = true;
 
-    document.getElementById("result").innerText =
-        "درخواست ثبت اطلاعات ارسال شد!";
+            document.getElementById("result").innerText =
+                "در حال ارسال اطلاعات...";
 
-});
+            fetch("https://script.google.com/macros/s/AKfycbzH5hQR_JMFxtk-4TOUL6ZiSUlliSkxqRuJafEUtCiPzVTz5r27iuUYyVQ9IwvBO490/exec", {
+                method: "POST",
+                mode: "no-cors",
+                body: data
+            });
 
-</script>
+            document.getElementById("result").innerText =
+                "درخواست ثبت اطلاعات ارسال شد!";
+
+            document.getElementById("myForm").reset();
+
+            document.getElementById("submitBtn").disabled = false;
+
+        });
+
+    </script>
 
 </body>
 </html>
+
+
+
 
